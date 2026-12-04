@@ -12,12 +12,15 @@ const ALLOWED_ORIGINS = (process.env.ALLOWED_ORIGINS ?? '').split(',').map((s) =
 const MAX_ROOMS_PER_IP = Number(process.env.MAX_ROOMS_PER_IP ?? 6);
 
 export function createServer() {
+  // Optional maker analytics: GoatCounter site code, e.g. "sheep-looking" for sheep-looking.goatcounter.com.
+  const gcRaw = (process.env.GOATCOUNTER_CODE ?? '').trim().toLowerCase();
+  const GOATCOUNTER_CODE = /^[a-z0-9-]{1,50}$/.test(gcRaw) ? gcRaw : null;
   const app = express();
   app.disable('x-powered-by');
   app.set('trust proxy', process.env.TRUST_PROXY ?? 'loopback');
   app.use((req, res, next) => {
     res.set({
-      'Content-Security-Policy': "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' ws: wss:" + (ALLOWED_ORIGINS.length ? ' ' + ALLOWED_ORIGINS.join(' ') : '') + "; frame-ancestors 'none'; base-uri 'none'; form-action 'none'",
+      'Content-Security-Policy': "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:" + (GOATCOUNTER_CODE ? ` https://${GOATCOUNTER_CODE}.goatcounter.com` : '') + "; connect-src 'self' ws: wss:" + (ALLOWED_ORIGINS.length ? ' ' + ALLOWED_ORIGINS.join(' ') : '') + "; frame-ancestors 'none'; base-uri 'none'; form-action 'none'",
       'X-Content-Type-Options': 'nosniff',
       'Referrer-Policy': 'no-referrer',
       'Permissions-Policy': 'camera=(), microphone=(), geolocation=()',
@@ -26,6 +29,7 @@ export function createServer() {
   });
   // RENDER_GIT_COMMIT is set by Render on each deploy: lets you confirm which build is live.
   app.get('/healthz', (_req, res) => res.json({ ok: true, version: (process.env.RENDER_GIT_COMMIT ?? 'dev').slice(0, 7), turnSeconds: config.turnMs / 1000, ...manager.stats() }));
+  app.get('/config.json', (_req, res) => res.set('Cache-Control', 'no-cache').json({ goatcounter: GOATCOUNTER_CODE }));
   // Code and pages are revalidated on every load (cheap 304s via ETag) so a redeploy reaches players at once;
   // card art, fonts and images rarely change and are cached for a day.
   const cacheHeaders = (res, file) => res.set('Cache-Control', /\.(html|js|css|json)$/.test(file) ? 'no-cache' : 'public, max-age=86400');

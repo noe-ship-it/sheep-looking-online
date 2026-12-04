@@ -220,3 +220,26 @@ test('serves the client, room links and health check', async () => {
   assert.match(html, /<a id="btn-rules" class="navlink" href="https:\/\/youtu\.be\/0o2nsB1hVK0" target="_blank" rel="noopener noreferrer"/);
   assert.equal((await (await fetch(url + '/healthz')).json()).ok, true);
 });
+
+test('maker analytics: off by default; GOATCOUNTER_CODE enables it and widens CSP only for that host', async () => {
+  const off = await (await fetch(url + '/config.json')).json();
+  assert.deepEqual(off, { goatcounter: null });
+  assert.doesNotMatch((await fetch(url + '/')).headers.get('content-security-policy'), /goatcounter/);
+  const make = async (val) => {
+    process.env.GOATCOUNTER_CODE = val;
+    const s = createServer(); await new Promise((r) => s.server.listen(0, r));
+    const u = `http://127.0.0.1:${s.server.address().port}`;
+    const out = { cfg: await (await fetch(u + '/config.json')).json(), csp: (await fetch(u + '/')).headers.get('content-security-policy') };
+    await new Promise((r) => { s.io.close(); s.server.close(r); });
+    return out;
+  };
+  try {
+    const on = await make(' Sheep-Looking ');
+    assert.deepEqual(on.cfg, { goatcounter: 'sheep-looking' });
+    assert.match(on.csp, /img-src 'self' data: https:\/\/sheep-looking\.goatcounter\.com;/);
+    const bad = await make('evil.com/x');
+    assert.deepEqual(bad.cfg, { goatcounter: null });
+    assert.doesNotMatch(bad.csp, /goatcounter|evil/);
+  } finally { delete process.env.GOATCOUNTER_CODE; }
+  assert.equal((await fetch(url + '/analytics.js')).status, 200);
+});

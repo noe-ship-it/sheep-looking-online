@@ -1,8 +1,10 @@
 import {
   COLORS, RAINBOW, CARD_INFO, ITSLAM_EFFECTS, isHalf, isModifier, isValidSheep, isFullRainbow, cardLabel, canBodyswap, isBodyswappable,
 } from '/shared/cards.js';
+import { initAnalytics, trackPage, trackEvent } from '/analytics.js';
 
 const HAND_MAX = 7;
+trackPage(); initAnalytics();
 const app = document.getElementById('app');
 const connEl = document.getElementById('conn');
 const toastEl = document.getElementById('toast');
@@ -66,7 +68,22 @@ socket.on('connect', async () => {
 });
 socket.on('disconnect', () => { S.connected = false; setConn(); render(); });
 socket.io.on('reconnect_attempt', () => setConn('Reconnecting…'));
+// Anonymous usage counts for the maker (see analytics.js). Each player's browser counts its own
+// start/finish, so the numbers are "players who started/finished a game". A page reload in the
+// middle of a game doesn't count it twice: a start only counts after seeing the lobby or the end screen.
+const T = { armed: false, playing: false };
+function trackGameProgress(g) {
+  const phase = g?.phase ?? 'lobby';
+  if (phase === 'playing' && T.armed && !T.playing) {
+    const n = g.players.length;
+    trackEvent(`game-started-${n}p`, `Player started a ${n}-player game`);
+  }
+  if (phase === 'ended' && T.playing) trackEvent('game-finished', 'Player finished a game');
+  T.armed = phase !== 'playing'; T.playing = phase === 'playing';
+}
+
 socket.on('state', (msg) => {
+  trackGameProgress(msg.game);
   S.room = msg.room; S.game = msg.game; S.you = msg.you;
   S.skew = msg.room.serverNow - Date.now();
   if (S.room && location.pathname !== `/r/${S.room.code}`) history.replaceState(null, '', `/r/${S.room.code}`);
@@ -421,7 +438,10 @@ function homeView() {
   const go = async (event, extra) => {
     const name = getName(); if (!name) return;
     const res = await emit(event, { name, ...extra });
-    if (res.ok) saveCreds({ code: res.code, playerId: res.playerId, secret: res.secret });
+    if (res.ok) {
+      saveCreds({ code: res.code, playerId: res.playerId, secret: res.secret });
+      trackEvent(event.replace(':', '-'), { 'room:create': 'Created a private room', 'room:join': 'Joined a room by code/link', 'match:quick': 'Used quick match' }[event] ?? event);
+    }
   };
   const off = !S.connected || null;
   return h('div', { class: 'home' },

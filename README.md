@@ -68,6 +68,11 @@ docs/RULES_SPEC.md   video analysis and rule specification
 - There is no chat or spectating. Names are the only user text.
 - Ambiguities in the source rules are listed in `docs/RULES_SPEC.md`, and the app follows the choices recorded there.
 
+## Maker analytics (optional)
+Anonymous usage counts go to [GoatCounter](https://www.goatcounter.com) (free for non-commercial use, no cookies). It's **off** until you set `GOATCOUNTER_CODE` (your site code, e.g. `sheep-looking` for `sheep-looking.goatcounter.com`) in Render → Environment and redeploy.
+
+What's counted: page views (room links grouped as `/r/(room link)`, so no codes are sent), plus events `room-create`, `room-join`, `match-quick`, `game-started-Np` and `game-finished`. Each player's browser counts its own start/finish, so these are *players* who started/finished, not games; a reload mid-game isn't counted twice. No names, room codes or hands are sent. Localhost is never counted. To exclude your own browser, visit the site once with `?notrack=1` (undo with `?notrack=0`).
+
 ## Credits
 - Game design, rules and card artwork: Zedaph & DotDotDash, published by CREO Cards (unofficial fan implementation; art from the official Print & Play).
 - "How to play" links to Zedaph's official video: https://youtu.be/0o2nsB1hVK0
