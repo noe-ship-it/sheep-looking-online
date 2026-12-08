@@ -1,153 +1,153 @@
 # LinkedIn: week 1 drafts (Tue 8 Dec – Mon 14 Dec 2026)
 
-Post window: 8:30–9:30 am IST (a commonly cited window; LinkedIn itself publishes no best-time guidance, so treat it as a starting guess and check your own analytics after 2 weeks).
-Paste as plain text. Lines marked [VERIFY] need you to open a primary source before posting. Delete the [VERIFY] tag after.
+Rewritten to follow linkedin-principles.md (the 7 rules from the reel).
+Post between 8:30 and 9:30 am IST. This is a common guess, not LinkedIn guidance; check your own analytics after 2 weeks.
+Paste as plain text. Lines marked [VERIFY] need you to open a primary source first; delete the tag after.
+Before each post: read it out loud (rule 7) and view it on your phone (rule 4).
 
 ---
 
-## Tue 8 Dec · AI news × CX metrics
+## Tue 8 Dec · AI news × support metrics
 
-Every AI support bot has a number it's proud of: deflection rate.
+AI support bots are judged on one number that quietly counts the customers who gave up. Here's the metric I'd replace it with:
 
-It counts how many customers never reached a human.
-It doesn't count how many of them gave up.
+The number is deflection rate: the share of customers who never reached a human. It can't tell a solved problem from a customer who closed the chat and left.
 
-California is reportedly moving to require big companies to offer a human when AI handles customer service. [VERIFY: find the bill or an official source, not a newsletter]
+California is reportedly moving to require big companies to offer a human when AI handles customer service. [VERIFY: find the bill or an official source] I read that as a metric problem first.
 
-I read that as a metric problem before a legal one.
+What I'd track instead:
+→ Resolved without recontact in 7 days
+→ Churn among customers who touched the bot, against those who didn't
 
-When "the customer didn't escalate" gets logged as "the customer was helped", the dashboard looks great while the experience quietly breaks.
+And one test: show "talk to a person" to half the users and compare both numbers for a month.
 
-The fix I'd test:
-→ Track "resolved without recontact in 7 days", not "deflected"
-→ Put a visible "talk to a person" option in one cohort and compare repeat-contact and churn against control
+My guess is the honest metric looks worse for a few weeks and better after that. I don't know by how much.
 
-My guess: the honest metric looks worse for a month and better for a year. I'm not sure of the size.
+If you run support or growth: what counts as "resolved" on your dashboard?
 
-If you run support or growth: what do you actually measure as "resolved"?
+Image idea: a simple flow chart: Customer → Bot → Resolved / Gave up / Came back in 7 days. Label it "illustrative".
 
 ---
 
 ## Wed 9 Dec · Origin story
 
-I spent five years studying literature. Then I did an MBA in analytics.
+I spent 5 years studying literature before I learned analytics. Those years taught me the 3 questions I now ask every app:
 
-People ask why. Here's the honest answer.
+1. What does this screen say? Look at what it asks you to do first.
+2. What does it leave out? The fee shown at checkout, the cancel button two menus deep.
+3. Who does it assume you are? An empty state written for a power user tells you who the team pictured.
 
-Close reading trains you to notice three things:
-what a text says,
-what it leaves out,
-and who it assumes you are.
+Analytics gave me the other half. Once I've read a screen, I count how many people reached it and how many left.
 
-Open any app and ask the same questions.
-The onboarding screen says one thing. The cancel flow says another. The empty state tells you who the team imagined their user to be.
+A product is a text with a funnel attached. Reading it closely tells me where to look in the numbers.
 
-Analytics gave me the other half: how many people hit that screen, and how many left.
+Which app screen do you think says more than its designers meant it to?
 
-A product is a text with a funnel attached.
-
-That's the lens I bring to product and growth work. I read the screen, then I count the drop-off.
-
-What's one app screen you think says more than its designers meant it to?
+Image idea: one real app screenshot (your own phone, nothing personal on screen) with 3 labelled arrows: says / leaves out / assumes.
 
 ---
 
 ## Thu 10 Dec · KPI definitions (internship lesson)
 
-The hardest question on my first dashboard project wasn't technical.
+My first dashboard project had no hard technical problem. The question that took longest was this:
 
-It was: "What counts as one?"
+"What counts as one?"
 
-One patient visit. One active user. One completed order. Every team I spoke to had a slightly different answer, and every answer produced a slightly different number.
+One visit, one active user, one completed order. Every team I spoke to had a slightly different answer, and every answer gave a different number. Nobody was wrong; they were using the same word for different things.
 
-Nobody was wrong. They were measuring different things with the same word.
+So before building anything in Power BI, I wrote one line per metric covering:
+→ What's counted
+→ What's excluded
+→ Where the data comes from
+→ Who signs off
 
-So before building anything in Power BI, I wrote the definitions down. One line each. What's counted, what's excluded, where the data comes from, who signs off.
+That page was the least exciting thing I made and probably the most useful.
 
-That page was the least glamorous thing I made, and probably the most useful.
+When a dashboard starts an argument, check the definitions before the SQL.
 
-If your dashboard starts an argument, check the definitions before you check the SQL.
+Analysts: which metric caused the longest argument at your company?
 
-Analysts: what metric caused the longest argument at your company?
+Image idea: a blank metric-definition card with those 4 fields, filled in for a made-up metric like "active user" (label it as an example).
 
 ---
 
 ## Fri 11 Dec · Shipping a product (card game)
 
-I turned a card game into a working browser game. Before writing a line of code, I wrote 52 requirements.
+Before writing any code for my first shipped product, I wrote 52 requirements. The list of things I chose not to build taught me the most:
 
-The game is "Is That Sheep Looking At Me?" by Zedaph & DotDotDash / CREO Cards. My version is an unofficial, fan-made adaptation built from their official Print & Play. All game design and card art are theirs.
+The product is an unofficial, fan-made browser version of the card game "Is That Sheep Looking At Me?" by Zedaph & DotDotDash / CREO Cards. Game design and card art are theirs, from their official Print & Play.
 
 My part was the product work:
-→ a BRD (what problem, for whom)
-→ an FRD (what exactly the game must do)
-→ 52 requirements sorted with MoSCoW: must, should, could, won't
-→ a roadmap, then shipping it live
+→ A BRD: what problem, for whom
+→ An FRD: exactly what the game must do
+→ 52 requirements sorted must / should / could / won't
+→ A roadmap, then shipping it live
 
-The "won't" list taught me the most. Every cut was a decision about what the first version is for.
+Every "won't" was a decision about what version one is for. Cutting things made the rest buildable.
 
-Most entry-level PM advice says "build something." I'd add: write down what you won't build, and why.
+Most early-career PM advice says to build something. I'd add one step: write down what you won't build, and why.
 
 What's the best thing you ever cut from a v1?
 
+Image idea: the MoSCoW counts as a 4-bar chart (fill in your real counts per bucket), or one page of the BRD with private bits blurred.
 [VERIFY: check the Print & Play terms allow sharing a link before you add one]
 
 ---
 
 ## Sat 12 Dec · AI news × India
 
-Google has reportedly released Gemini 4 Live Translate, real-time voice translation. [VERIFY on blog.google before posting]
+Real-time voice translation just had another big launch. For Indian apps, I think it exposes a drop-off most dashboards label wrong:
 
-Here's the question I care about as someone who studies Indian product funnels:
+Google has reportedly released Gemini 4 Live Translate. [VERIFY on blog.google]
 
-What happens to an app's onboarding when language stops being a filter?
+Many Indian apps filter users by English comfort without meaning to. It happens in form fields, error messages and the support chat. On a dashboard, the people who leave at those points usually get logged as "low intent".
 
-Today, a lot of Indian apps quietly segment users by English comfort. Not on purpose. It happens in the form fields, the error messages, the support chat.
+If translation becomes good enough, that filter goes away, and some of the "low intent" drop-off may turn out to have been a language wall.
 
-If real-time translation becomes good enough, that hidden filter disappears. Then the drop-off you used to blame on "low intent" might turn out to have been a language wall all along.
+The test I'd want: same flow, same offer, with a live-translated support option for one Tier 2 city cohort. Compare completion against control.
 
-I'd want to see one test: same flow, same offer, with a live-translated support option in a Tier 2 city cohort. Compare completion.
-
-My guess is the gap is bigger than most teams think. I'd want the data before I'd bet on it.
+My guess is the gap is bigger than most teams expect. I'd want data before betting on it.
 
 Where have you seen language quietly decide who converts?
+
+Image idea: a 5-step signup funnel with the language-heavy steps highlighted. Label it "illustrative, not real data".
 
 ---
 
 ## Sun 13 Dec · Method post
 
-My favourite research tool is free: five app reviews, read slowly.
+Five app reviews, read slowly, tell me more than a 5,000-review word cloud. Here's what I look for in each one:
 
-Not 5,000 reviews in a word cloud. Five, read like a text.
-
-Here's what I look for:
-1. The moment. When exactly did it go wrong? Which screen, which step?
+1. The moment. Which screen, which step, when did it go wrong?
 2. The expectation. What did the user think would happen?
 3. The word choice. "Confusing" and "cheated" point to very different fixes.
 
-Then I go to the numbers to check if those five are a pattern or a one-off.
+Then I go to the numbers to check whether those five are a pattern or a one-off.
 
-Reading close first and counting second keeps me from building charts about problems nobody has.
+Reading first and counting second keeps me from building charts about problems nobody has.
 
 What's your go-to method for finding the real problem in a product?
+
+Image idea: one public review (with the reviewer's name and photo removed) annotated with the 3 labels: moment, expectation, word choice.
 
 ---
 
 ## Mon 14 Dec · Growth metric opinion
 
-A click-through rate is a promise. Conversion is whether you kept it.
+A high click-through rate can mean your ad disappointed more people, faster. Here's how I read an A/B test instead:
 
-In campaign work, I've seen how easy it is to celebrate the CTR on an ad and stop there.
+A click is a promise. A conversion is whether the page kept it.
 
-But a high CTR with a weak landing page just means you made more people disappointed, faster.
+In campaign work, it's tempting to celebrate the CTR and stop there. But a strong ad pointing at a weak landing page just sends more people to a let-down.
 
-When I look at an A/B test now, I read it as one sentence, not two numbers:
-"This ad made X people curious, and the page convinced Y of them."
+So I read every test as one sentence, not two numbers: "This ad made X people curious, and the page convinced Y of them."
 
-If X goes up and Y goes down, the ad wrote a cheque the product couldn't cash.
+If X goes up and Y goes down, the ad promised something the product didn't deliver.
 
-Marketers and growth folks: which metric do you wish your team stopped celebrating?
+Marketers and growth folks: which metric do you wish your team would stop celebrating?
+
+Image idea: two-column table, Ad A vs Ad B, rows for CTR and conversion, with made-up numbers clearly labelled "example".
 
 ---
 
-Footer option (write your own once, reuse it): "Opinions mine. News items checked against primary sources on posting day. Drafted with AI help."
+Footer option (write your own once, then reuse it): "Opinions mine. News checked against primary sources on posting day. Drafted with AI help."
